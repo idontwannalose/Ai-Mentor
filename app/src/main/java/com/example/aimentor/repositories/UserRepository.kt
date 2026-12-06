@@ -185,6 +185,29 @@ class UserRepository(context: Context) {
         return SecurityHelper.hashPassword(enteredPin.trim()) == user.twoFactorPinHash
     }
 
+    fun verifyCurrentPassword(userId: Int, currentPassword: String): Boolean {
+        val user = getUserById(userId) ?: return false
+        val hashed = SecurityHelper.hashPassword(currentPassword.trim())
+        return user.password == hashed || user.password == currentPassword.trim()
+    }
+
+    fun changePassword(userId: Int, newPassword: String): Boolean {
+        val hashedNew = SecurityHelper.hashPassword(newPassword.trim())
+        val db = dbHelper.writableDatabase
+        val values = ContentValues().apply {
+            put(DatabaseHelper.COL_PASSWORD_USER, hashedNew)
+            put(DatabaseHelper.COL_UPDATED_AT, getCurrentDateTime())
+        }
+        val rows = db.update(
+            DatabaseHelper.TABLE_USER,
+            values,
+            "${DatabaseHelper.COL_ID_USER} = ?",
+            arrayOf(userId.toString())
+        )
+        db.close()
+        return rows > 0
+    }
+
     // Cong XP, cap nhat Level va Badges theo lop Gamification (Table 25 & 26)
     fun awardXP(
         userId: Int,

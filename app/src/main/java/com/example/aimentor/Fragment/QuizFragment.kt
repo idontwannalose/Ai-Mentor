@@ -210,7 +210,7 @@ class QuizFragment : Fragment() {
         quiz.questions.forEachIndexed { index, qq ->
             val card = LinearLayout(ctx).apply {
                 orientation = LinearLayout.VERTICAL
-                setBackgroundResource(R.drawable.bg_input_rounded)
+                setBackgroundResource(R.drawable.bg_card_blue)
                 setPadding(pad, pad, pad, pad)
                 val lp = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
@@ -221,10 +221,10 @@ class QuizFragment : Fragment() {
             }
 
             val tvTitle = TextView(ctx).apply {
-                text = "Q${index + 1} [${qq.questionType}]: ${qq.questionText}"
+                text = "${index + 1}. ${qq.questionText} (${qq.questionType})"
                 textSize = 14f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.parseColor("#1A237E"))
+                setTextColor(Color.parseColor("#0F172A"))
             }
             card.addView(tvTitle)
 
@@ -329,17 +329,17 @@ class QuizFragment : Fragment() {
         val total = quiz.questions.size
         tvQuizResultScore.text = "Score: $correctCount / $total (${String.format("%.0f%%", quiz.accuracyRate)})"
         tvQuizResultXp.text = if (leveledUp) {
-            "+$xpEarned XP Earned! 🎉 Level Up -> Lv. ${updatedUser?.level ?: 1}"
+            "+$xpEarned XP • Level ${updatedUser?.level ?: 1}"
         } else {
-            "+$xpEarned XP Earned!"
+            "+$xpEarned XP"
         }
         tvQuizResultFeedback.text = quiz.provideFeedback()
 
         val reviewBuilder = StringBuilder()
         quiz.questions.forEachIndexed { idx, qq ->
             val ok = qq.checkAnswer()
-            val mark = if (ok) "✓ Correct" else "✗ Incorrect"
-            reviewBuilder.append("${idx + 1}. $mark — Your answer: \"${qq.userAnswer}\"\n")
+            val mark = if (ok) "[Correct]" else "[Incorrect]"
+            reviewBuilder.append("${idx + 1}. $mark Your answer: \"${qq.userAnswer}\"\n")
             if (!ok) {
                 reviewBuilder.append("   Correct answer: \"${qq.correctAnswer}\"\n")
             }
@@ -445,8 +445,9 @@ class QuizFragment : Fragment() {
             val isMe = student.id == uid || student.username.equals(currentUser?.username, ignoreCase = true)
             val row = LinearLayout(ctx).apply {
                 orientation = LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER_VERTICAL
                 setPadding(pad, pad, pad, pad)
-                setBackgroundResource(if (isMe) R.drawable.bg_card_blue else R.drawable.bg_input_rounded)
+                setBackgroundResource(if (isMe) R.drawable.bg_badge_purple else R.drawable.bg_card_blue)
                 val lp = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -455,19 +456,25 @@ class QuizFragment : Fragment() {
                 layoutParams = lp
             }
 
-            val medal = when (index) {
-                0 -> "🥇 #1"
-                1 -> "🥈 #2"
-                2 -> "🥉 #3"
-                else -> "#${index + 1}"
+            val tvRankBadge = TextView(ctx).apply {
+                text = "${index + 1}"
+                textSize = 12f
+                gravity = android.view.Gravity.CENTER
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(Color.parseColor(if (index < 3) "#1D4ED8" else "#475569"))
+                setBackgroundResource(R.drawable.bg_card_white)
+                val size = (26 * density).toInt()
+                val rLp = LinearLayout.LayoutParams(size, size)
+                rLp.marginEnd = (10 * density).toInt()
+                layoutParams = rLp
             }
 
             val tvRankAndName = TextView(ctx).apply {
                 val meSuffix = if (isMe) " (You)" else ""
-                text = "$medal  ${student.username}$meSuffix\n      ${student.educationLevel} • Lv. ${student.level}"
+                text = "${student.username}$meSuffix\n${student.educationLevel} • Level ${student.level}"
                 textSize = 12.5f
                 setTypeface(null, if (isMe) Typeface.BOLD else Typeface.NORMAL)
-                setTextColor(Color.parseColor(if (isMe) "#0D47A1" else "#263238"))
+                setTextColor(Color.parseColor("#0F172A"))
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             }
 
@@ -475,9 +482,10 @@ class QuizFragment : Fragment() {
                 text = "${student.xp} XP"
                 textSize = 13f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.parseColor("#6A1B9A"))
+                setTextColor(Color.parseColor("#1D4ED8"))
             }
 
+            row.addView(tvRankBadge)
             row.addView(tvRankAndName)
             row.addView(tvXp)
             layoutLeaderboardRows.addView(row)

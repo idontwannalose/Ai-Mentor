@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F7FB"
+    android:background="@color/bg_canvas"
     android:fillViewport="true"
     tools:context=".Fragment.SettingsFragment">
 
@@ -11,15 +11,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp">
 
         <!-- 1. STUDENT PROFILE & ACHIEVEMENTS CARD -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_card_blue"
+            android:background="@drawable/bg_card_white"
             android:orientation="vertical"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -30,9 +33,13 @@
                 <ImageView
                     android:layout_width="36dp"
                     android:layout_height="36dp"
-                    android:layout_marginEnd="10dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@drawable/bg_tag_neutral"
                     android:contentDescription="Profile"
-                    android:src="@drawable/person_24dp" />
+                    android:padding="7dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/person_24dp"
+                    android:tint="@color/text_primary" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -45,8 +52,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Student Profile"
-                        android:textColor="@color/black"
-                        android:textSize="18sp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="17sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -55,34 +62,57 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="student@studymentor.app"
-                        android:textColor="#1565C0"
-                        android:textSize="13sp" />
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12.5sp" />
                 </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnManageAccount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_btn_secondary"
+                    android:drawableStart="@drawable/ic_manage_account"
+                    android:drawablePadding="5dp"
+                    android:minWidth="0dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:stateListAnimator="@null"
+                    android:text="Account"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tvSettingsLevelTheme"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="10dp"
                 android:text="Level 1 • 0 XP • Novice Student"
-                android:textColor="#4A148C"
-                android:textSize="13sp"
+                android:textColor="@color/brand_primary"
+                android:textSize="12.5sp"
                 android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="10dp"
+                android:background="@color/divider_line" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Achievement Badges"
-                android:textColor="#37474F"
-                android:textSize="12sp"
+                android:text="ACHIEVEMENTS"
+                android:textColor="@color/text_muted"
+                android:textSize="10.5sp"
                 android:textStyle="bold" />
 
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="8dp"
                 android:scrollbars="none">
 
                 <LinearLayout
@@ -97,25 +127,25 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_card_white"
             android:orientation="vertical"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Learning Preferences"
-                android:textColor="#1A237E"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="12dp"
                 android:text="Education Level"
-                android:textColor="#37474F"
+                android:textColor="@color/text_primary"
                 android:textSize="12.5sp"
                 android:textStyle="bold" />
 
@@ -129,9 +159,9 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="12dp"
                 android:text="Preferred Explanation Style"
-                android:textColor="#37474F"
+                android:textColor="@color/text_primary"
                 android:textSize="12.5sp"
                 android:textStyle="bold" />
 
@@ -145,9 +175,9 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:text="Subjects of Interest"
-                android:textColor="#37474F"
+                android:textColor="@color/text_primary"
                 android:textSize="12.5sp"
                 android:textStyle="bold" />
 
@@ -163,7 +193,8 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Mathematics"
-                    android:textSize="12sp" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="12.5sp" />
 
                 <CheckBox
                     android:id="@+id/cbSetScience"
@@ -171,7 +202,8 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Science"
-                    android:textSize="12sp" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="12.5sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -185,7 +217,8 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Programming"
-                    android:textSize="12sp" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="12.5sp" />
 
                 <CheckBox
                     android:id="@+id/cbSetHistory"
@@ -193,7 +226,8 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="History"
-                    android:textSize="12sp" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="12.5sp" />
             </LinearLayout>
 
             <CheckBox
@@ -201,51 +235,64 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Languages"
-                android:textSize="12sp" />
+                android:textColor="@color/text_primary"
+                android:textSize="12.5sp" />
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnSaveSettings"
                 android:layout_width="match_parent"
                 android:layout_height="42dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
                 android:background="@drawable/bg_btn_primary"
+                android:drawableStart="@drawable/ic_check_white"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:stateListAnimator="@null"
                 android:text="Save Preferences"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
+                android:textSize="13.5sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 3. ACCOUNT SECURITY & PRIVACY -->
+        <!-- 3. ACCOUNT SECURITY & DATA PROTECTION -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_card_white"
             android:orientation="vertical"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Security &amp; Data Protection"
-                android:textColor="#1A237E"
+                android:text="Security &amp; Privacy"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/bg_badge_green"
-                android:padding="8dp"
-                android:text="✓ Encrypted Account &amp; Study History Storage\n✓ Safe Academic Content Protection Active"
-                android:textColor="#1B5E20"
-                android:textSize="11.5sp" />
+                android:lineSpacingExtra="2dp"
+                android:padding="10dp"
+                android:text="Encrypted account &amp; study history storage active • Safe academic content filter enabled"
+                android:textColor="@color/status_success_text"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="@color/divider_line" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -258,50 +305,54 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Two-Factor Verification (2FA)"
-                        android:textColor="#263238"
-                        android:textSize="13sp"
+                        android:text="Two-Factor Verification (PIN)"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13.5sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tv2FAStatus"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:text="Disabled • Protect sign-in with a personal PIN"
-                        android:textColor="#546E7A"
-                        android:textSize="11.5sp" />
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
                 </LinearLayout>
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnConfigure2FA"
                     android:layout_width="wrap_content"
                     android:layout_height="36dp"
+                    android:layout_marginStart="8dp"
                     android:background="@drawable/bg_btn_secondary"
+                    android:drawableStart="@drawable/ic_shield_outline"
+                    android:drawablePadding="6dp"
                     android:minWidth="0dp"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:stateListAnimator="@null"
                     android:text="Enable PIN"
                     android:textAllCaps="false"
-                    android:textColor="#1565C0"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- 4. NOTIFICATIONS & STUDY REMINDERS -->
+        <!-- 4. NOTIFICATIONS & REMINDERS -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_card_white"
             android:orientation="vertical"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Notifications &amp; Study Reminders"
-                android:textColor="#1A237E"
+                android:text="Study Reminders"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -309,76 +360,93 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Get study reminders for bookmarked explanations and weekly progress summaries."
-                android:textColor="#546E7A"
-                android:textSize="11.5sp" />
+                android:text="Manage bookmark review alerts and weekly progress summaries."
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:orientation="horizontal">
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnSendReminderNow"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
-                    android:layout_marginEnd="5dp"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="4dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_primary"
-                    android:text="Review Alert"
+                    android:drawableStart="@drawable/ic_notifications_white"
+                    android:drawablePadding="4dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:stateListAnimator="@null"
+                    android:text="Alert"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnSchedule5sReminder"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginEnd="5dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_secondary"
-                    android:text="Remind Later"
+                    android:drawableStart="@drawable/ic_schedule"
+                    android:drawablePadding="4dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:stateListAnimator="@null"
+                    android:text="Remind"
                     android:textAllCaps="false"
-                    android:textColor="#1565C0"
-                    android:textSize="11.5sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp" />
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnWeeklySummary"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
-                    android:layout_marginStart="5dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="4dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_secondary"
-                    android:text="Weekly Recap"
+                    android:drawableStart="@drawable/ic_bar_chart"
+                    android:drawablePadding="4dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:stateListAnimator="@null"
+                    android:text="Recap"
                     android:textAllCaps="false"
-                    android:textColor="#6A1B9A"
-                    android:textSize="11.5sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/layoutNotificationsList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:orientation="vertical" />
         </LinearLayout>
 
         <!-- 5. SIGN OUT BUTTON -->
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnSettingsLogout"
             android:layout_width="match_parent"
             android:layout_height="44dp"
             android:layout_marginTop="14dp"
-            android:layout_marginBottom="24dp"
-            android:background="@drawable/bg_card_amber"
+            android:background="@drawable/bg_btn_danger"
+            android:drawableStart="@drawable/ic_logout_red"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:stateListAnimator="@null"
             android:text="Sign Out"
             android:textAllCaps="false"
-            android:textColor="#C62828"
+            android:textColor="@color/status_danger_text"
+            android:textSize="14sp"
             android:textStyle="bold" />
 
     </LinearLayout>

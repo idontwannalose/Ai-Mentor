@@ -13,6 +13,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
@@ -61,8 +62,8 @@ class HomeFragment : Fragment() {
     private lateinit var imgSelectedHomework: ImageView
     private lateinit var tvImageStatus: TextView
     private lateinit var btnRemoveImage: Button
-    private lateinit var btnUploadImage: Button
-    private lateinit var btnAskAi: Button
+    private lateinit var btnUploadImage: ImageButton
+    private lateinit var btnAskAi: ImageButton
     private lateinit var progressAiLoading: ProgressBar
 
     // Answer Card Views
@@ -457,8 +458,10 @@ class HomeFragment : Fragment() {
 
         if (outcome.isFromCache) {
             tvAnsSourcePerformance.setBackgroundResource(R.drawable.bg_badge_green)
+            tvAnsSourcePerformance.setTextColor(Color.parseColor("#15803D"))
         } else {
             tvAnsSourcePerformance.setBackgroundResource(R.drawable.bg_badge_purple)
+            tvAnsSourcePerformance.setTextColor(Color.parseColor("#1D4ED8"))
         }
 
         tvAnsFinalContent.text = ans.content
@@ -483,11 +486,13 @@ class HomeFragment : Fragment() {
 
         followUps.forEach { followUp ->
             val chip = TextView(requireContext()).apply {
-                text = "➜ $followUp"
-                textSize = 12.5f
-                setTextColor(Color.parseColor("#0D47A1"))
+                text = followUp
+                textSize = 13f
+                setTextColor(Color.parseColor("#0F172A"))
                 setBackgroundResource(R.drawable.bg_btn_secondary)
                 setPadding(padH, padV, padH, padV)
+                setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_arrow_forward, 0)
+                compoundDrawablePadding = (8 * density).toInt()
                 val lp = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -504,7 +509,12 @@ class HomeFragment : Fragment() {
     }
 
     private fun updateBookmarkButton(isBookmarked: Boolean) {
-        btnBookmarkAnswer.text = if (isBookmarked) "★ Bookmarked" else "☆ Bookmark"
+        val iconRes = if (isBookmarked) R.drawable.ic_bookmark_filled else R.drawable.ic_bookmark_border
+        btnBookmarkAnswer.setCompoundDrawablesWithIntrinsicBounds(iconRes, 0, 0, 0)
+        btnBookmarkAnswer.text = if (isBookmarked) "Saved" else "Save"
+        btnBookmarkAnswer.setTextColor(
+            Color.parseColor(if (isBookmarked) "#1D4ED8" else "#0F172A")
+        )
     }
 
     private fun refreshDashboard() {

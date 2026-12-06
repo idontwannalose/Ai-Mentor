@@ -4,7 +4,7 @@
     android:id="@+id/scrollQuiz"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F7FB"
+    android:background="@color/bg_canvas"
     android:fillViewport="true"
     tools:context=".Fragment.QuizFragment">
 
@@ -12,15 +12,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp">
 
-        <!-- 1. QUIZ GENERATOR SETUP CARD -->
+        <!-- 1. PRACTICE QUIZ SETUP CARD -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_card_blue"
+            android:background="@drawable/bg_card_white"
             android:orientation="vertical"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -28,19 +31,12 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_marginEnd="8dp"
-                    android:contentDescription="Quiz"
-                    android:src="@drawable/quiz_24dp" />
-
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="AI Practice Quiz"
-                    android:textColor="@color/black"
+                    android:text="Practice Quiz"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -54,7 +50,7 @@
                     android:paddingEnd="10dp"
                     android:paddingBottom="4dp"
                     android:text="Lv. 1 • 0 XP"
-                    android:textColor="#6A1B9A"
+                    android:textColor="@color/brand_primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -63,62 +59,69 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Practice with Multiple Choice, Fill-in-the-blank &amp; Short Answer questions (+20 XP base + 10 XP/correct)."
-                android:textColor="#1565C0"
-                android:textSize="12sp" />
+                android:lineSpacingExtra="2dp"
+                android:text="Generate Multiple Choice, Fill-in-the-blank, and Short Answer practice sets (+20 XP base + 10 XP per correct answer)."
+                android:textColor="@color/text_secondary"
+                android:textSize="12.5sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:orientation="horizontal">
 
                 <Spinner
                     android:id="@+id/spnQuizSubject"
                     android:layout_width="0dp"
-                    android:layout_height="42dp"
+                    android:layout_height="40dp"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1.2"
-                    android:background="@drawable/bg_card_white" />
+                    android:background="@drawable/bg_input_rounded" />
 
                 <Spinner
                     android:id="@+id/spnQuizDifficulty"
                     android:layout_width="0dp"
-                    android:layout_height="42dp"
+                    android:layout_height="40dp"
                     android:layout_marginStart="6dp"
                     android:layout_weight="0.8"
-                    android:background="@drawable/bg_card_white" />
+                    android:background="@drawable/bg_input_rounded" />
             </LinearLayout>
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnStartQuiz"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="10dp"
+                android:layout_height="42dp"
+                android:layout_marginTop="12dp"
                 android:background="@drawable/bg_btn_primary"
-                android:text="Start Quiz"
+                android:drawableStart="@drawable/ic_play_arrow"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:stateListAnimator="@null"
+                android:text="Start Practice Quiz"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
             <ProgressBar
                 android:id="@+id/progressQuizLoading"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
+                android:indeterminateTint="@color/brand_primary"
                 android:visibility="gone" />
         </LinearLayout>
 
-        <!-- 2. ACTIVE QUIZ CONTAINER -->
+        <!-- 2. ACTIVE QUIZ QUESTIONS -->
         <LinearLayout
             android:id="@+id/layoutActiveQuiz"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_card_white"
             android:orientation="vertical"
-            android:padding="14dp"
+            android:padding="16dp"
             android:visibility="gone">
 
             <TextView
@@ -126,9 +129,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_badge_green"
-                android:padding="8dp"
-                android:text="Mathematics • Medium (AI Generated)"
-                android:textColor="#1B5E20"
+                android:paddingStart="10dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="6dp"
+                android:text="Mathematics • Medium"
+                android:textColor="@color/status_success_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -136,92 +142,108 @@
                 android:id="@+id/layoutQuestionsContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:orientation="vertical" />
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnSubmitQuiz"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="12dp"
+                android:layout_height="42dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/bg_btn_primary"
-                android:text="Submit Quiz"
+                android:drawableStart="@drawable/ic_check_white"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:stateListAnimator="@null"
+                android:text="Submit Answers"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
+                android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 3. INSTANT FEEDBACK & GRADING RESULT CARD -->
+        <!-- 3. GRADING SUMMARY CARD -->
         <LinearLayout
             android:id="@+id/layoutQuizResult"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_card_white"
             android:orientation="vertical"
-            android:padding="14dp"
+            android:padding="16dp"
             android:visibility="gone">
 
-            <TextView
-                android:id="@+id/tvQuizResultScore"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Score: 4/4 (100%)"
-                android:textColor="#0D47A1"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tvQuizResultXp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_badge_purple"
-                android:paddingStart="8dp"
-                android:paddingTop="3dp"
-                android:paddingEnd="8dp"
-                android:paddingBottom="3dp"
-                android:text="+60 XP Earned!"
-                android:textColor="#6A1B9A"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvQuizResultScore"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Score: 4 / 4 (100%)"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvQuizResultXp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_green"
+                    android:paddingStart="8dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="4dp"
+                    android:text="+60 XP"
+                    android:textColor="@color/status_success_text"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvQuizResultFeedback"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:textColor="#2E7D32"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="@color/divider_line" />
 
             <TextView
                 android:id="@+id/tvQuizDetailedReview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="#F7FAFC"
+                android:background="@drawable/bg_tag_neutral"
                 android:lineSpacingExtra="3dp"
-                android:padding="10dp"
-                android:textColor="#37474F"
+                android:padding="12dp"
+                android:textColor="@color/text_primary"
                 android:textSize="12.5sp" />
         </LinearLayout>
 
-        <!-- 4. GAMIFICATION LEADERBOARD CARD (Use Case: View Leaderboard) -->
+        <!-- 4. LEADERBOARD CARD -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:layout_marginBottom="20dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_card_white"
             android:orientation="vertical"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Student XP Leaderboard"
-                android:textColor="#1A237E"
+                android:text="Leaderboard"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -229,15 +251,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Earn XP by asking questions, bookmarking answers, and completing quizzes."
-                android:textColor="#546E7A"
-                android:textSize="11sp" />
+                android:text="Ranked by cumulative study XP"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
 
             <LinearLayout
                 android:id="@+id/layoutLeaderboardRows"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:orientation="vertical" />
         </LinearLayout>
 

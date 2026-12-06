@@ -1,5 +1,6 @@
 package com.example.aimentor.adapter
 
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -40,10 +41,15 @@ class QuestionHistoryAdapter(
         val cacheFlag = if (ans?.isFromCache == true) " • Cached" else ""
         holder.tvEduBadge.text = "$eduText$cacheFlag"
 
-        holder.btnBookmark.text = if (item.isBookmarked) "★ Saved" else "☆ Save"
+        val iconRes = if (item.isBookmarked) R.drawable.ic_bookmark_filled else R.drawable.ic_bookmark_border
+        holder.btnBookmark.setCompoundDrawablesWithIntrinsicBounds(iconRes, 0, 0, 0)
+        holder.btnBookmark.text = if (item.isBookmarked) "Saved" else "Save"
+        holder.btnBookmark.setTextColor(
+            Color.parseColor(if (item.isBookmarked) "#1D4ED8" else "#0F172A")
+        )
         holder.tvQuestion.text = item.content
         holder.tvAnswerPreview.text = ans?.content ?: "Tap to view explanation"
-        holder.tvDate.text = "${item.createdAt} • Offline Ready"
+        holder.tvDate.text = "${item.createdAt} • Available offline"
 
         holder.itemView.setOnClickListener { onItemClick(item) }
         holder.btnBookmark.setOnClickListener { onBookmarkToggle(item) }

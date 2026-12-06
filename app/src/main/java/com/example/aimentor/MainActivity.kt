@@ -80,7 +80,7 @@ class MainActivity : AppCompatActivity() {
             R.string.navigation_drawer_open,
             R.string.navigation_drawer_close
         )
-        toggle.drawerArrowDrawable.color = Color.parseColor("#FF5722")
+        toggle.drawerArrowDrawable.color = Color.parseColor("#0F172A")
         drawerLayout.addDrawerListener(toggle)
         toggle.syncState()
     }
@@ -116,7 +116,7 @@ class MainActivity : AppCompatActivity() {
         val username = intent.getStringExtra("USERNAME") ?: sessionManager.getUsername()
         val eduLevel = sessionManager.getEducationLevel()
         if (username.isNotEmpty()) {
-            navView.menu.findItem(R.id.nav_author)?.title = "Hi : $username ($eduLevel)"
+            navView.menu.findItem(R.id.nav_author)?.title = "Account : $username"
         }
 
         navView.setNavigationItemSelectedListener { menuItem ->
@@ -138,11 +138,7 @@ class MainActivity : AppCompatActivity() {
                     bottomNav.selectedItemId = R.id.nav_settings
                 }
                 R.id.nav_author -> {
-                    Toast.makeText(
-                        this,
-                        "Student: $username • Level: $eduLevel",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    startActivity(Intent(this, AccountManagementActivity::class.java))
                 }
                 R.id.nav_logout -> {
                     sessionManager.clearSession()

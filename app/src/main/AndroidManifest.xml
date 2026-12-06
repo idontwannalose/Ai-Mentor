@@ -16,6 +16,7 @@
         android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
         <activity android:name=".MainActivity"/>
         <activity android:name=".RegisterActivity"/>
+        <activity android:name=".AccountManagementActivity"/>
         <activity
             android:name=".LoginActivity"
             android:exported="true">

@@ -133,13 +133,19 @@ class CategoryFragment : Fragment() {
 
     private fun updateBookmarkFilterStyle() {
         if (onlyBookmarked) {
-            btnFilterBookmarkOnly.text = "★ Bookmarks"
+            btnFilterBookmarkOnly.text = "Saved"
+            btnFilterBookmarkOnly.setCompoundDrawablesWithIntrinsicBounds(
+                R.drawable.ic_bookmark_filled_white, 0, 0, 0
+            )
             btnFilterBookmarkOnly.setBackgroundResource(R.drawable.bg_btn_primary)
             btnFilterBookmarkOnly.setTextColor(Color.WHITE)
         } else {
-            btnFilterBookmarkOnly.text = "☆ Bookmarks"
+            btnFilterBookmarkOnly.text = "Saved"
+            btnFilterBookmarkOnly.setCompoundDrawablesWithIntrinsicBounds(
+                R.drawable.ic_bookmark_border, 0, 0, 0
+            )
             btnFilterBookmarkOnly.setBackgroundResource(R.drawable.bg_btn_secondary)
-            btnFilterBookmarkOnly.setTextColor(Color.parseColor("#1565C0"))
+            btnFilterBookmarkOnly.setTextColor(Color.parseColor("#0F172A"))
         }
     }
 
@@ -216,8 +222,8 @@ class CategoryFragment : Fragment() {
                     setBackgroundResource(R.drawable.bg_btn_primary)
                     setTextColor(Color.WHITE)
                 } else {
-                    setBackgroundResource(R.drawable.bg_card_white)
-                    setTextColor(Color.parseColor("#0D47A1"))
+                    setBackgroundResource(R.drawable.bg_btn_secondary)
+                    setTextColor(Color.parseColor("#475569"))
                 }
 
                 val params = LinearLayout.LayoutParams(
@@ -301,7 +307,7 @@ class CategoryFragment : Fragment() {
             addView(tvContent)
         }
 
-        val bookmarkLabel = if (question.isBookmarked) "Remove Bookmark" else "★ Bookmark"
+        val bookmarkLabel = if (question.isBookmarked) "Remove Saved" else "Save Answer"
         AlertDialog.Builder(requireContext())
             .setTitle("Offline Study Review")
             .setView(scroll)

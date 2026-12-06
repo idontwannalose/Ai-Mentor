@@ -21,6 +21,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
+import com.example.aimentor.AccountManagementActivity
 import com.example.aimentor.LoginActivity
 import com.example.aimentor.R
 import com.example.aimentor.models.Gamification
@@ -38,6 +39,7 @@ class SettingsFragment : Fragment() {
 
     private lateinit var tvSettingsStudentName: TextView
     private lateinit var tvSettingsEmail: TextView
+    private lateinit var btnManageAccount: Button
     private lateinit var tvSettingsLevelTheme: TextView
     private lateinit var layoutSettingsBadges: LinearLayout
 
@@ -99,6 +101,7 @@ class SettingsFragment : Fragment() {
     private fun bindViews(view: View) {
         tvSettingsStudentName = view.findViewById(R.id.tvSettingsStudentName)
         tvSettingsEmail = view.findViewById(R.id.tvSettingsEmail)
+        btnManageAccount = view.findViewById(R.id.btnManageAccount)
         tvSettingsLevelTheme = view.findViewById(R.id.tvSettingsLevelTheme)
         layoutSettingsBadges = view.findViewById(R.id.layoutSettingsBadges)
 
@@ -135,6 +138,10 @@ class SettingsFragment : Fragment() {
     }
 
     private fun setupListeners() {
+        btnManageAccount.setOnClickListener {
+            startActivity(Intent(requireContext(), AccountManagementActivity::class.java))
+        }
+
         btnSaveSettings.setOnClickListener {
             val uid = sessionManager.getUserId()
             val newLevel = spnSettingsEduLevel.selectedItem.toString()
@@ -338,7 +345,7 @@ class SettingsFragment : Fragment() {
         cbSetLang.isChecked = interests.any { it.equals("Languages", ignoreCase = true) }
 
         if (user?.hasTwoFactorEnabled == true) {
-            tv2FAStatus.text = "Enabled ✓ • Sign-in protected with your Security PIN"
+            tv2FAStatus.text = "Enabled • Sign-in protected with your Security PIN"
             btnConfigure2FA.text = "Manage PIN"
         } else {
             tv2FAStatus.text = "Disabled • Protect sign-in with a personal PIN"
@@ -356,19 +363,21 @@ class SettingsFragment : Fragment() {
 
         badges.forEach { badge ->
             val pill = TextView(ctx).apply {
-                text = "🏅 $badge"
-                textSize = 11.5f
+                text = badge
+                textSize = 12f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.parseColor("#6A1B9A"))
+                setTextColor(Color.parseColor("#0F172A"))
                 setBackgroundResource(R.drawable.bg_badge_purple)
+                setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_workspace_premium, 0, 0, 0)
+                compoundDrawablePadding = (6 * density).toInt()
                 val hPad = (10 * density).toInt()
-                val vPad = (5 * density).toInt()
+                val vPad = (6 * density).toInt()
                 setPadding(hPad, vPad, hPad, vPad)
                 val lp = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 )
-                lp.marginEnd = (6 * density).toInt()
+                lp.marginEnd = (8 * density).toInt()
                 layoutParams = lp
             }
             layoutSettingsBadges.addView(pill)
@@ -393,15 +402,12 @@ class SettingsFragment : Fragment() {
         }
 
         notifications.forEach { notif ->
+            val isWarning = notif.type.equals("Warning", ignoreCase = true)
             val card = LinearLayout(ctx).apply {
                 orientation = LinearLayout.VERTICAL
-                val bg = if (notif.type.equals("Warning", ignoreCase = true)) {
-                    R.drawable.bg_card_amber
-                } else {
-                    R.drawable.bg_input_rounded
-                }
-                setBackgroundResource(bg)
-                setPadding(pad, pad, pad, pad)
+                setBackgroundResource(if (isWarning) R.drawable.bg_card_amber else R.drawable.bg_card_blue)
+                val startPad = if (isWarning) (14 * density).toInt() else pad
+                setPadding(startPad, pad, pad, pad)
                 val lp = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
