@@ -29,6 +29,7 @@ import com.example.aimentor.models.QuizQuestion
 import com.example.aimentor.repositories.StudyRepository
 import com.example.aimentor.repositories.UserRepository
 import com.example.aimentor.services.AIEngine
+import com.example.aimentor.utils.MathTextFormatter
 import com.example.aimentor.utils.SessionManager
 import org.json.JSONArray
 import org.json.JSONObject
@@ -221,7 +222,7 @@ class QuizFragment : Fragment() {
             }
 
             val tvTitle = TextView(ctx).apply {
-                text = "${index + 1}. ${qq.questionText} (${qq.questionType})"
+                text = MathTextFormatter.formatRich("${index + 1}. ${qq.questionText} (${qq.questionType})")
                 textSize = 14f
                 setTypeface(null, Typeface.BOLD)
                 setTextColor(Color.parseColor("#0F172A"))
@@ -234,7 +235,8 @@ class QuizFragment : Fragment() {
                 }
                 qq.options.forEach { opt ->
                     val rb = RadioButton(ctx).apply {
-                        text = opt
+                        tag = opt
+                        text = MathTextFormatter.formatRich(opt)
                         textSize = 13f
                         setTextColor(Color.parseColor("#263238"))
                         isChecked = qq.userAnswer.equals(opt, ignoreCase = true)
@@ -244,7 +246,7 @@ class QuizFragment : Fragment() {
                 radioGroup.setOnCheckedChangeListener { group, checkedId ->
                     val selectedRb = group.findViewById<RadioButton>(checkedId)
                     if (selectedRb != null) {
-                        qq.userAnswer = selectedRb.text.toString()
+                        qq.userAnswer = (selectedRb.tag as? String) ?: selectedRb.text.toString()
                         cacheOngoingQuiz(quiz)
                     }
                 }
@@ -348,7 +350,7 @@ class QuizFragment : Fragment() {
             }
             if (idx < quiz.questions.lastIndex) reviewBuilder.append("\n")
         }
-        tvQuizDetailedReview.text = reviewBuilder.toString()
+        tvQuizDetailedReview.text = MathTextFormatter.formatRich(reviewBuilder.toString())
 
         activeQuiz = null
         refreshHeaderAndLeaderboard()

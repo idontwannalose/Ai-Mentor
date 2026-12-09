@@ -491,7 +491,7 @@
                         android:paddingTop="6dp"
                         android:paddingEnd="10dp"
                         android:paddingBottom="6dp"
-                        android:text="x^2 - 5x + 6 = 0"
+                        android:text="x² - 5x + 6 = 0"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
 
@@ -624,7 +624,7 @@
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_badge_purple"
                 android:padding="12dp"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/white"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -640,7 +640,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="EXPLANATION"
-                android:textColor="@color/text_muted"
+                android:textColor="@color/white"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 

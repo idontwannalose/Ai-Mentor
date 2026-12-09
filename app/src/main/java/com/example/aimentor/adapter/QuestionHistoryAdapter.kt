@@ -8,6 +8,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aimentor.R
 import com.example.aimentor.models.Question
+import com.example.aimentor.utils.MathTextFormatter
 
 class QuestionHistoryAdapter(
     private var items: List<Question>,
@@ -47,8 +48,8 @@ class QuestionHistoryAdapter(
         holder.btnBookmark.setTextColor(
             Color.parseColor(if (item.isBookmarked) "#1D4ED8" else "#0F172A")
         )
-        holder.tvQuestion.text = item.content
-        holder.tvAnswerPreview.text = ans?.content ?: "Tap to view explanation"
+        holder.tvQuestion.text = MathTextFormatter.formatRich(item.content)
+        holder.tvAnswerPreview.text = ans?.content?.let { MathTextFormatter.formatRich(it) } ?: "Tap to view explanation"
         holder.tvDate.text = "${item.createdAt} • Available offline"
 
         holder.itemView.setOnClickListener { onItemClick(item) }

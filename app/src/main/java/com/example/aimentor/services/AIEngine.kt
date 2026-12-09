@@ -14,6 +14,7 @@ import com.example.aimentor.models.Question
 import com.example.aimentor.models.QuizQuestion
 import com.example.aimentor.repositories.StudyRepository
 import com.example.aimentor.repositories.UserRepository
+import com.example.aimentor.utils.MathTextFormatter
 import com.example.aimentor.utils.SecurityHelper
 import org.json.JSONArray
 import org.json.JSONObject
@@ -27,10 +28,6 @@ import java.util.concurrent.Executors
 import kotlin.math.abs
 import kotlin.math.sqrt
 
-/**
- * Core AI service handling question analysis, Gemini LLM communication, local cache lookup,
- * practice quiz generation, and personalized learning insights.
- */
 class AIEngine(context: Context) {
 
     private val appContext: Context = context.applicationContext
@@ -406,6 +403,8 @@ class AIEngine(context: Context) {
                         - "Fill-in-the-blank" (options is [], correctAnswer is a single word or number)
                         - "Short Answer" (options is [], correctAnswer is a concise 1-3 word key term or formula)
 
+                        MATH FORMATTING RULE: Output will be displayed in a native mobile TextView (NOT a LaTeX compiler). Do NOT wrap expressions in $...$ or $$...$$ and do NOT use raw LaTeX commands like \frac or \sqrt. Use clean Unicode math directly (e.g., x² - 5x + 6 = 0, x₁ = 2, Δ = b² - 4ac, √25, ±, ≤, ≥, ≠, →).
+
                         Return ONLY a valid JSON object in this exact schema:
                         {
                           "questions": [
@@ -471,7 +470,8 @@ class AIEngine(context: Context) {
                                     .removePrefix("```")
                                     .removeSuffix("```")
                                     .trim()
-                                val qArr = JSONObject(rawText).getJSONArray("questions")
+                                val sanitizedQuizJson = MathTextFormatter.sanitizeJsonLatexEscapes(rawText)
+                                val qArr = JSONObject(sanitizedQuizJson).getJSONArray("questions")
                                 val parsed = mutableListOf<QuizQuestion>()
                                 for (i in 0 until qArr.length()) {
                                     val obj = qArr.getJSONObject(i)
@@ -479,7 +479,7 @@ class AIEngine(context: Context) {
                                     val opts = mutableListOf<String>()
                                     if (optsJson != null) {
                                         for (j in 0 until optsJson.length()) {
-                                            opts.add(optsJson.getString(j))
+                                            opts.add(MathTextFormatter.toCleanMathString(optsJson.getString(j)))
                                         }
                                     }
                                     val rawType = obj.optString("questionType", "Multiple Choice")
@@ -490,11 +490,11 @@ class AIEngine(context: Context) {
                                     }
                                     parsed.add(
                                         QuizQuestion(
-                                            questionText = obj.getString("questionText"),
+                                            questionText = MathTextFormatter.toCleanMathString(obj.getString("questionText")),
                                             questionType = qType,
                                             options = opts,
-                                            correctAnswer = obj.getString("correctAnswer"),
-                                            explanation = obj.optString("explanation", "")
+                                            correctAnswer = MathTextFormatter.toCleanMathString(obj.getString("correctAnswer")),
+                                            explanation = MathTextFormatter.toCleanMathString(obj.optString("explanation", ""))
                                         )
                                     )
                                 }
@@ -560,6 +560,7 @@ class AIEngine(context: Context) {
             $levelDirective
             $styleDirective
             IMPORTANT: Reply in the SAME language used in the student's question (if Vietnamese, write all explanations in Vietnamese; if English, write in English).
+            MATH & SYMBOL FORMATTING RULE: Output is rendered directly in a native Android TextView (NOT a LaTeX engine). NEVER wrap variables or formulas in $...$ or $$...$$, NEVER split a single inline formula onto fragmented lines, and NEVER use raw LaTeX commands like \frac, \sqrt, \cdot, or \pm. Instead, write cohesive, clean Unicode mathematical notation directly (for example: x² - 5x + 6 = 0, x₁ = 2, x₂ = 3, Δ = b² - 4ac, x = (-b ± √Δ) / (2a), H₂SO₄, ≤, ≥, ≠, ×, ÷, →, ⇒, π).
             If an image of homework is attached, read the problem from the image carefully and solve it.
             Student question: "$questionText"
 
@@ -651,7 +652,8 @@ class AIEngine(context: Context) {
                     .removeSuffix("```")
                     .trim()
 
-                val json = JSONObject(rawText)
+                val sanitizedJsonText = MathTextFormatter.sanitizeJsonLatexEscapes(rawText)
+                val json = JSONObject(sanitizedJsonText)
                 val validSubjects = Question.SUBJECT_LIST
                 val rawSubj = json.optString("subject", fallbackSubject)
                 val cleanSubj = validSubjects.firstOrNull { it.equals(rawSubj, ignoreCase = true) } ?: fallbackSubject
@@ -663,19 +665,19 @@ class AIEngine(context: Context) {
                 val followUps = mutableListOf<String>()
                 if (followUpArr != null) {
                     for (k in 0 until followUpArr.length()) {
-                        val item = followUpArr.optString(k, "").trim()
+                        val item = MathTextFormatter.toCleanMathString(followUpArr.optString(k, "").trim())
                         if (item.isNotEmpty()) followUps.add(item)
                     }
                 }
 
                 val answer = Answer(
                     questionId = 0,
-                    content = json.optString("content", rawText),
-                    stepByStepExplanation = json.optString("stepByStepExplanation", rawText),
-                    keyConceptSummary = json.optString("keyConceptSummary", "Core concept in $cleanSubj"),
-                    simplifiedExplanation = json.optString("simplifiedExplanation", ""),
-                    alternativeSolution = json.optString("alternativeSolution", ""),
-                    commonMistakesWarning = json.optString("commonMistakesWarning", "Double-check units, signs, and edge cases."),
+                    content = MathTextFormatter.toCleanMathString(json.optString("content", rawText)),
+                    stepByStepExplanation = MathTextFormatter.toCleanMathString(json.optString("stepByStepExplanation", rawText)),
+                    keyConceptSummary = MathTextFormatter.toCleanMathString(json.optString("keyConceptSummary", "Core concept in $cleanSubj")),
+                    simplifiedExplanation = MathTextFormatter.toCleanMathString(json.optString("simplifiedExplanation", "")),
+                    alternativeSolution = MathTextFormatter.toCleanMathString(json.optString("alternativeSolution", "")),
+                    commonMistakesWarning = MathTextFormatter.toCleanMathString(json.optString("commonMistakesWarning", "Double-check units, signs, and edge cases.")),
                     followUpQuestions = followUps
                 )
                 return Pair(answer, Pair(cleanSubj, cleanDiff))

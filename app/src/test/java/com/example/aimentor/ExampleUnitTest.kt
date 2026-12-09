@@ -5,6 +5,7 @@ import com.example.aimentor.models.PracticeQuiz
 import com.example.aimentor.models.ProgressTracker
 import com.example.aimentor.models.Question
 import com.example.aimentor.models.QuizQuestion
+import com.example.aimentor.utils.MathTextFormatter
 import com.example.aimentor.utils.SecurityHelper
 import org.junit.Assert.*
 import org.junit.Test
@@ -101,5 +102,29 @@ class ExampleUnitTest {
             totalQuizzesTaken = 2
         )
         assertTrue(activeTracker.generateStatistics().contains("Mathematics"))
+    }
+
+    @Test
+    fun mathTextFormatter_convertsLatexExponentsSubscriptsAndFractionsCleanly() {
+        val raw = """Solve ${'$'}x^2 - 5x + 6 = 0${'$'} using \Delta = b^2 - 4ac: x_1 = \frac{5 - \sqrt{1}}{2} = 2, H_2SO_4, and keep `user_id` intact."""
+        val formatted = MathTextFormatter.toCleanMathString(raw)
+        assertTrue(formatted.contains("x² - 5x + 6 = 0"))
+        assertTrue(formatted.contains("Δ = b² - 4ac"))
+        assertTrue(formatted.contains("x₁ = (5 - √1) / 2 = 2"))
+        assertTrue(formatted.contains("H₂SO₄"))
+        assertTrue(formatted.contains("`user_id`"))
+        assertFalse(formatted.contains("$"))
+        assertFalse(formatted.contains("\\frac"))
+    }
+
+    @Test
+    fun mathTextFormatter_sanitizesUnescapedLatexInsideJsonStrings() {
+        val rawJson = """{"step":"Compute \Delta = b^2 \times 4 and \frac{a}{b} \neq 0\nStep 2: Done"}"""
+        val safeJson = MathTextFormatter.sanitizeJsonLatexEscapes(rawJson)
+        assertTrue(safeJson.contains("\\\\Delta"))
+        assertTrue(safeJson.contains("\\\\times"))
+        assertTrue(safeJson.contains("\\\\frac"))
+        assertTrue(safeJson.contains("\\\\neq"))
+        assertTrue(safeJson.contains("\\nStep 2"))
     }
 }

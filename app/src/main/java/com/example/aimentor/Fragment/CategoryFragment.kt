@@ -24,6 +24,7 @@ import com.example.aimentor.models.Gamification
 import com.example.aimentor.models.Question
 import com.example.aimentor.repositories.StudyRepository
 import com.example.aimentor.repositories.UserRepository
+import com.example.aimentor.utils.MathTextFormatter
 import com.example.aimentor.utils.SessionManager
 
 class CategoryFragment : Fragment() {
@@ -276,20 +277,20 @@ class CategoryFragment : Fragment() {
     private fun showOfflineAnswerDetailDialog(question: Question) {
         val ans = question.answer
         val detailText = buildString {
-            append("Subject: ${question.subject} (${question.difficultyLevel})\n")
+            append("**Subject:** ${question.subject} (${question.difficultyLevel})\n")
             if (ans != null) {
-                append("Tailored Context: ${ans.educationLevelApplied} • ${ans.explanationStyleApplied}\n")
+                append("**Tailored Context:** ${ans.educationLevelApplied} • ${ans.explanationStyleApplied}\n")
             }
-            append("Saved At: ${question.createdAt}\n\n")
-            append("QUESTION:\n${question.content}\n\n")
+            append("**Saved At:** ${question.createdAt}\n\n")
+            append("**QUESTION:**\n${question.content}\n\n")
             if (ans != null) {
-                append("FINAL ANSWER:\n${ans.content}\n\n")
-                append("STEP-BY-STEP EXPLANATION:\n${ans.stepByStepExplanation}\n\n")
-                append("KEY CONCEPTS SUMMARY:\n${ans.keyConceptSummary}\n\n")
-                append("SIMPLIFIED VIEW:\n${ans.simplifyExplanation()}\n\n")
-                append("ALTERNATIVE SOLUTION:\n${ans.provideAlternativeSolution()}")
+                append("**FINAL ANSWER:**\n${ans.content}\n\n")
+                append("**STEP-BY-STEP EXPLANATION:**\n${ans.stepByStepExplanation}\n\n")
+                append("**KEY CONCEPTS SUMMARY:**\n${ans.keyConceptSummary}\n\n")
+                append("**SIMPLIFIED VIEW:**\n${ans.simplifyExplanation()}\n\n")
+                append("**ALTERNATIVE SOLUTION:**\n${ans.provideAlternativeSolution()}")
                 if (ans.commonMistakesWarning.isNotBlank()) {
-                    append("\n\nCOMMON MISTAKES TO AVOID:\n${ans.commonMistakesWarning}")
+                    append("\n\n**COMMON MISTAKES TO AVOID:**\n${ans.commonMistakesWarning}")
                 }
             }
         }
@@ -297,7 +298,7 @@ class CategoryFragment : Fragment() {
         val density = resources.displayMetrics.density
         val pad = (18 * density).toInt()
         val tvContent = TextView(requireContext()).apply {
-            text = detailText
+            text = MathTextFormatter.formatRich(detailText)
             textSize = 13.5f
             setTextColor(Color.parseColor("#263238"))
             setLineSpacing(0f, 1.2f)

@@ -29,6 +29,7 @@ import com.example.aimentor.models.Question
 import com.example.aimentor.repositories.StudyRepository
 import com.example.aimentor.repositories.UserRepository
 import com.example.aimentor.services.AIEngine
+import com.example.aimentor.utils.MathTextFormatter
 import com.example.aimentor.utils.SessionManager
 import java.io.File
 import java.io.FileOutputStream
@@ -229,7 +230,7 @@ class HomeFragment : Fragment() {
             edtQuestionInput.setText("Solve 2x + 6 = 14")
         }
         view.findViewById<TextView>(R.id.chipSampleQuad).setOnClickListener {
-            edtQuestionInput.setText("Solve quadratic equation: x^2 - 5x + 6 = 0")
+            edtQuestionInput.setText("Solve quadratic equation: x² - 5x + 6 = 0")
         }
         view.findViewById<TextView>(R.id.chipSamplePhysics).setOnClickListener {
             edtQuestionInput.setText("Explain Newton's 2nd Law of Motion")
@@ -282,7 +283,7 @@ class HomeFragment : Fragment() {
         btnSimplifyExplanation.setOnClickListener {
             val ans = currentDisplayedQuestion?.answer ?: return@setOnClickListener
             tvExtraSupportBox.visibility = View.VISIBLE
-            tvExtraSupportBox.text = "Simplified Explanation:\n${ans.simplifyExplanation()}"
+            tvExtraSupportBox.text = MathTextFormatter.formatRich("**Simplified Explanation:**\n${ans.simplifyExplanation()}")
             if (!rewardedSimplifyForCurrent) {
                 rewardedSimplifyForCurrent = true
                 val uid = sessionManager.getUserId()
@@ -301,7 +302,7 @@ class HomeFragment : Fragment() {
         btnAlternativeSolution.setOnClickListener {
             val ans = currentDisplayedQuestion?.answer ?: return@setOnClickListener
             tvExtraSupportBox.visibility = View.VISIBLE
-            tvExtraSupportBox.text = "Alternative Solution:\n${ans.provideAlternativeSolution()}"
+            tvExtraSupportBox.text = MathTextFormatter.formatRich("**Alternative Solution:**\n${ans.provideAlternativeSolution()}")
         }
     }
 
@@ -464,12 +465,14 @@ class HomeFragment : Fragment() {
             tvAnsSourcePerformance.setTextColor(Color.parseColor("#1D4ED8"))
         }
 
-        tvAnsFinalContent.text = ans.content
-        tvAnsSteps.text = ans.stepByStepExplanation
-        tvAnsKeyConcepts.text = ans.keyConceptSummary
-        tvAnsCommonMistakes.text = ans.commonMistakesWarning.ifBlank {
-            "Double-check signs, units, and all given constraints."
-        }
+        tvAnsFinalContent.text = MathTextFormatter.formatRich(ans.content)
+        tvAnsSteps.text = MathTextFormatter.formatRich(ans.stepByStepExplanation)
+        tvAnsKeyConcepts.text = MathTextFormatter.formatRich(ans.keyConceptSummary)
+        tvAnsCommonMistakes.text = MathTextFormatter.formatRich(
+            ans.commonMistakesWarning.ifBlank {
+                "Double-check signs, units, and all given constraints."
+            }
+        )
 
         // Render Suggested Follow-up Questions for Practice
         val followUps = ans.followUpQuestions.ifEmpty {
@@ -485,8 +488,9 @@ class HomeFragment : Fragment() {
         val padV = (8 * density).toInt()
 
         followUps.forEach { followUp ->
+            val cleanFollowUp = MathTextFormatter.toCleanMathString(followUp)
             val chip = TextView(requireContext()).apply {
-                text = followUp
+                text = MathTextFormatter.formatRich(cleanFollowUp)
                 textSize = 13f
                 setTextColor(Color.parseColor("#0F172A"))
                 setBackgroundResource(R.drawable.bg_btn_secondary)
@@ -500,7 +504,7 @@ class HomeFragment : Fragment() {
                 lp.bottomMargin = (6 * density).toInt()
                 layoutParams = lp
                 setOnClickListener {
-                    edtQuestionInput.setText(followUp)
+                    edtQuestionInput.setText(cleanFollowUp)
                     submitQuestionToAi()
                 }
             }

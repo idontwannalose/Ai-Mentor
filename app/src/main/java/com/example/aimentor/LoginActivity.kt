@@ -4,8 +4,11 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -16,17 +19,31 @@ import com.example.aimentor.utils.SessionManager
 class LoginActivity : AppCompatActivity() {
     private lateinit var userRepository: UserRepository
     private lateinit var sessionManager: SessionManager
+    private var isPasswordVisible: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_linear_layout_login) // view giao dien
         val edtUser = findViewById<EditText>(R.id.edtUsername) // tim phan tu ngoai view giao dien
         val edtPassword = findViewById<EditText>(R.id.edtPassword)
+        val btnTogglePassword = findViewById<ImageButton>(R.id.btnTogglePassword)
         val btnSubmit = findViewById<Button>(R.id.btnSubmit)
         val btnCancel = findViewById<Button>(R.id.btnCancel)
         val tvRegister = findViewById<TextView>(R.id.tvRegister)
         userRepository = UserRepository(this)
         sessionManager = SessionManager(this)
+
+        btnTogglePassword.setOnClickListener {
+            isPasswordVisible = !isPasswordVisible
+            if (isPasswordVisible) {
+                edtPassword.transformationMethod = HideReturnsTransformationMethod.getInstance()
+                btnTogglePassword.setImageResource(R.drawable.ic_visibility_off)
+            } else {
+                edtPassword.transformationMethod = PasswordTransformationMethod.getInstance()
+                btnTogglePassword.setImageResource(R.drawable.ic_visibility)
+            }
+            edtPassword.setSelection(edtPassword.text?.length ?: 0)
+        }
 
         tvRegister.setOnClickListener {
             // chuyen sang man hinh dang ky tai khoan
